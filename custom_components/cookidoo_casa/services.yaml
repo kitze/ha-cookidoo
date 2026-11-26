@@ -1,0 +1,270 @@
+plan_meal:
+  name: Plan meal (syncs to TM7)
+  description: Add an official or created Cookidoo recipe to My Week / Today (syncs directly to the Thermomix TM7 screen).
+  fields:
+    recipe_id:
+      name: Recipe ID
+      description: Official Cookidoo recipe ID (e.g. r913453) or created-recipe ULID.
+      required: true
+      example: "r913453"
+      selector:
+        text:
+    date:
+      name: Date
+      description: '"today", "tomorrow", or YYYY-MM-DD.'
+      default: "today"
+      selector:
+        text:
+
+remove_planned_meal:
+  name: Remove planned meal
+  description: Remove a recipe from a day in My Week.
+  fields:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+    date:
+      name: Date
+      default: "today"
+      selector:
+        text:
+
+move_planned_meal:
+  name: Move planned meal
+  description: Move a planned recipe from one day to another in My Week.
+  fields:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+    from_date:
+      name: From date
+      required: true
+      selector:
+        text:
+    to_date:
+      name: To date
+      required: true
+      selector:
+        text:
+
+add_recipe_to_shopping:
+  name: Add recipe to shopping list
+  description: Add all ingredients of one or more recipes to the Cookidoo shopping list.
+  fields:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+
+remove_recipe_from_shopping:
+  name: Remove recipe from shopping list
+  description: Remove a recipe from the Cookidoo shopping list.
+  fields:
+    id:
+      name: Recipe or shopping entry ID
+      required: true
+      selector:
+        text:
+
+search_recipes:
+  name: Search Cookidoo catalog
+  description: Search official Cookidoo recipes (supports Polish/English, TM7 filter, difficulty, ingredients).
+  fields:
+    query:
+      name: Search query
+      required: true
+      example: "zupa pomidorowa"
+      selector:
+        text:
+    languages:
+      name: Languages
+      description: Comma-separated language codes (e.g. "en", "pl").
+      selector:
+        text:
+    tmv:
+      name: Thermomix model
+      example: "TM7"
+      selector:
+        select:
+          options: ["TM7", "TM6", "TM5", "TM31"]
+    difficulty:
+      name: Difficulty
+      selector:
+        select:
+          options: ["easy", "medium", "advanced"]
+    limit:
+      name: Limit
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 50
+
+get_recipe:
+  name: Get recipe details
+  description: Fetch full ingredients, steps, times, servings, nutrition, and devices for a recipe.
+  fields:
+    recipe_id:
+      name: Recipe ID
+      selector:
+        text:
+    url:
+      name: Recipe URL
+      selector:
+        text:
+
+bookmark_recipe:
+  name: Bookmark recipe
+  description: Add a recipe to Cookidoo Bookmarks.
+  fields:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+
+unbookmark_recipe:
+  name: Remove bookmark
+  description: Remove a recipe from Cookidoo Bookmarks.
+  fields:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+
+create_collection:
+  name: Create collection
+  description: Create a new custom Cookidoo recipe collection.
+  fields:
+    title:
+      name: Title
+      required: true
+      selector:
+        text:
+
+add_to_collection:
+  name: Add recipe to collection
+  description: Add a recipe to an existing custom collection.
+  fields:
+    collection_id:
+      name: Collection ID
+      required: true
+      selector:
+        text:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+
+set_recipe_note:
+  name: Save personal recipe note
+  description: Save a personal note on a recipe (syncs to the TM7 screen).
+  fields:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+    text:
+      name: Note text
+      required: true
+      selector:
+        text:
+          multiline: true
+
+rate_recipe:
+  name: Rate recipe
+  description: Rate a Cookidoo recipe from 1 to 5 stars.
+  fields:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+    rating:
+      name: Rating (1-5)
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 5
+
+import_url:
+  name: Import recipe from URL
+  description: Import a public recipe webpage directly into Cookidoo Created Recipes.
+  fields:
+    recipe_url:
+      name: Recipe URL
+      required: true
+      selector:
+        text:
+
+create_recipe:
+  name: Create custom TM7 recipe
+  description: Create a custom Cookidoo recipe with ingredients, steps, and optional Thermomix guided-cooking chips.
+  fields:
+    title:
+      name: Title
+      required: true
+      selector:
+        text:
+    ingredients:
+      name: Ingredients
+      selector:
+        object:
+    steps:
+      name: Steps
+      selector:
+        object:
+    tips:
+      name: Tips
+      selector:
+        text:
+          multiline: true
+    devices:
+      name: Thermomix models
+      default: ["TM7"]
+      selector:
+        object:
+    prep_time_minutes:
+      name: Prep time (minutes)
+      selector:
+        number:
+          min: 0
+          max: 1440
+    total_time_minutes:
+      name: Total time (minutes)
+      selector:
+        number:
+          min: 0
+          max: 1440
+
+send_to_tm7:
+  name: Send recipe directly to TM7 screen
+  description: Remotely open a recipe on the Thermomix TM7 (requires Mobile OAuth2 configured on the adapter).
+  fields:
+    recipe_id:
+      name: Recipe ID
+      required: true
+      selector:
+        text:
+    device_id:
+      name: Device ID (optional)
+      selector:
+        text:
+
+stop_tm7_alert:
+  name: Stop TM7 timer alert
+  description: Silence an active cooking chime on the Thermomix TM7 (requires Mobile OAuth2).
+  fields:
+    device_id:
+      name: Device ID (optional)
+      selector:
+        text:
